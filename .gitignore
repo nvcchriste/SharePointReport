@@ -1,0 +1,36 @@
+# Konfiguration mit echten Credentials – niemals einchecken
+.env
+
+# Token-Cache (enthält OAuth Refresh Tokens)
+*.bin
+*_token_cache.json
+.adminusercheck_token_cache.json
+
+# Audit- und Crash-Logs (lokal, nicht im Repo)
+audit_log.jsonl
+crashlog_qt.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# macOS
+.DS_Store
+__MACOSX/
+
+# PyInstaller Build-Artefakte
+build/
+dist/
+*.spec.bak
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# ZIPs und Co
+*.zip

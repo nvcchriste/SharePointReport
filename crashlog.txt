@@ -1,0 +1,80 @@
+[2026-03-12 16:59:26] === APP START ===
+[2026-03-12 16:59:26] Python 3.12.12 (main, Oct  9 2025, 11:07:00) [Clang 17.0.0 (clang-1700.3.19.1)] | Executable: /Users/cchriste/Projekte/SharePointReport/.venv/bin/python
+[2026-03-12 16:59:30] FATAL: Unable to get authority configuration for https://login.microsoftonline.com/<60b98ae7-e278-4841-a45b-596a62e6ba69>. Authority would typically be in a format of https://login.microsoftonline.com/your_tenant or https://tenant_name.ciamlogin.com or https://tenant_name.b2clogin.com/tenant.onmicrosoft.com/policy.  Also please double check your tenant name or GUID is correct.
+Traceback (most recent call last):
+  File "/Users/cchriste/Projekte/SharePointReport/.venv/lib/python3.12/site-packages/msal/authority.py", line 99, in __init__
+    openid_config = tenant_discovery(
+                    ^^^^^^^^^^^^^^^^^
+  File "/Users/cchriste/Projekte/SharePointReport/.venv/lib/python3.12/site-packages/msal/authority.py", line 297, in tenant_discovery
+    raise ValueError("OIDC Discovery failed on {}. HTTP status: {}, Error: {}".format(
+ValueError: OIDC Discovery failed on https://login.microsoftonline.com/<60b98ae7-e278-4841-a45b-596a62e6ba69>/v2.0/.well-known/openid-configuration. HTTP status: 400, Error: {"error":"invalid_tenant","error_description":"AADSTS90002: Tenant '<60b98ae7-e278-4841-a45b-596a62e6ba69>' not found. Check to make sure you have the correct tenant ID and are signing into the correct cloud. Check with your subscription administrator, this may happen if there are no active subscriptions for the tenant. Trace ID: e39e58d5-5953-4adc-9d0f-48029f482800 Correlation ID: 946067a1-3e59-46be-a6f2-caf60a8693a2 Timestamp: 2026-03-12 15:59:30Z","error_codes":[90002],"timestamp":"2026-03-12 15:59:30Z","trace_id":"e39e58d5-5953-4adc-9d0f-48029f482800","correlation_id":"946067a1-3e59-46be-a6f2-caf60a8693a2","error_uri":"https://login.microsoftonline.com/error?code=90002"}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/cchriste/Projekte/SharePointReport/app.py", line 57, in main
+    win = MainWindow()
+          ^^^^^^^^^^^^
+  File "/Users/cchriste/Projekte/SharePointReport/ui/main_window.py", line 19, in __init__
+    self.auth = AuthManager()
+                ^^^^^^^^^^^^^
+  File "/Users/cchriste/Projekte/SharePointReport/core/auth.py", line 139, in __init__
+    self._msal = MsalAuth(TENANT_ID, CLIENT_ID)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cchriste/Projekte/SharePointReport/core/auth.py", line 58, in __init__
+    self.app = msal.PublicClientApplication(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cchriste/Projekte/SharePointReport/.venv/lib/python3.12/site-packages/msal/application.py", line 2090, in __init__
+    super(PublicClientApplication, self).__init__(
+  File "/Users/cchriste/Projekte/SharePointReport/.venv/lib/python3.12/site-packages/msal/application.py", line 649, in __init__
+    self.authority = Authority(
+                     ^^^^^^^^^^
+  File "/Users/cchriste/Projekte/SharePointReport/.venv/lib/python3.12/site-packages/msal/authority.py", line 115, in __init__
+    raise ValueError(error_message)
+ValueError: Unable to get authority configuration for https://login.microsoftonline.com/<60b98ae7-e278-4841-a45b-596a62e6ba69>. Authority would typically be in a format of https://login.microsoftonline.com/your_tenant or https://tenant_name.ciamlogin.com or https://tenant_name.b2clogin.com/tenant.onmicrosoft.com/policy.  Also please double check your tenant name or GUID is correct.
+
+[2026-03-13 09:18:38] === APP START ===
+[2026-03-13 09:18:38] Python 3.12.12 (main, Oct  9 2025, 11:07:00) [Clang 17.0.0 (clang-1700.3.19.1)] | Executable: /Users/cchriste/Projekte/SharePointReport/.venv/bin/python
+[2026-03-13 09:18:43] FATAL: Unable to get authority configuration for https://login.microsoftonline.com/<60b98ae7-e278-4841-a45b-596a62e6ba69>. Authority would typically be in a format of https://login.microsoftonline.com/your_tenant or https://tenant_name.ciamlogin.com or https://tenant_name.b2clogin.com/tenant.onmicrosoft.com/policy.  Also please double check your tenant name or GUID is correct.
+Traceback (most recent call last):
+  File "/Users/cchriste/Projekte/SharePointReport/.venv/lib/python3.12/site-packages/msal/authority.py", line 99, in __init__
+    openid_config = tenant_discovery(
+                    ^^^^^^^^^^^^^^^^^
+  File "/Users/cchriste/Projekte/SharePointReport/.venv/lib/python3.12/site-packages/msal/authority.py", line 297, in tenant_discovery
+    raise ValueError("OIDC Discovery failed on {}. HTTP status: {}, Error: {}".format(
+ValueError: OIDC Discovery failed on https://login.microsoftonline.com/<60b98ae7-e278-4841-a45b-596a62e6ba69>/v2.0/.well-known/openid-configuration. HTTP status: 400, Error: {"error":"invalid_tenant","error_description":"AADSTS90002: Tenant '<60b98ae7-e278-4841-a45b-596a62e6ba69>' not found. Check to make sure you have the correct tenant ID and are signing into the correct cloud. Check with your subscription administrator, this may happen if there are no active subscriptions for the tenant. Trace ID: 746b9545-d1ee-4d33-866b-6ecb05620a00 Correlation ID: 817619df-35f4-44de-a2e9-6bf89e26fed8 Timestamp: 2026-03-13 08:18:43Z","error_codes":[90002],"timestamp":"2026-03-13 08:18:43Z","trace_id":"746b9545-d1ee-4d33-866b-6ecb05620a00","correlation_id":"817619df-35f4-44de-a2e9-6bf89e26fed8","error_uri":"https://login.microsoftonline.com/error?code=90002"}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/cchriste/Projekte/SharePointReport/app.py", line 57, in main
+    win = MainWindow()
+          ^^^^^^^^^^^^
+  File "/Users/cchriste/Projekte/SharePointReport/ui/main_window.py", line 19, in __init__
+    self.auth = AuthManager()
+                ^^^^^^^^^^^^^
+  File "/Users/cchriste/Projekte/SharePointReport/core/auth.py", line 139, in __init__
+    self._msal = MsalAuth(TENANT_ID, CLIENT_ID)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cchriste/Projekte/SharePointReport/core/auth.py", line 58, in __init__
+    self.app = msal.PublicClientApplication(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cchriste/Projekte/SharePointReport/.venv/lib/python3.12/site-packages/msal/application.py", line 2090, in __init__
+    super(PublicClientApplication, self).__init__(
+  File "/Users/cchriste/Projekte/SharePointReport/.venv/lib/python3.12/site-packages/msal/application.py", line 649, in __init__
+    self.authority = Authority(
+                     ^^^^^^^^^^
+  File "/Users/cchriste/Projekte/SharePointReport/.venv/lib/python3.12/site-packages/msal/authority.py", line 115, in __init__
+    raise ValueError(error_message)
+ValueError: Unable to get authority configuration for https://login.microsoftonline.com/<60b98ae7-e278-4841-a45b-596a62e6ba69>. Authority would typically be in a format of https://login.microsoftonline.com/your_tenant or https://tenant_name.ciamlogin.com or https://tenant_name.b2clogin.com/tenant.onmicrosoft.com/policy.  Also please double check your tenant name or GUID is correct.
+
+[2026-03-13 09:20:03] === APP START ===
+[2026-03-13 09:20:03] Python 3.12.12 (main, Oct  9 2025, 11:07:00) [Clang 17.0.0 (clang-1700.3.19.1)] | Executable: /Users/cchriste/Projekte/SharePointReport/.venv/bin/python
+[2026-03-13 09:20:05] QT_WARN Populating font family aliases took 52 ms. Replace uses of missing font family "Consolas" with one that exists to avoid this cost. 
+[2026-03-13 09:21:27] QT_WARN QObject::setParent: Cannot set parent, new parent is in a different thread
+[2026-03-13 09:39:41] === APP START ===
+[2026-03-13 09:39:41] Python 3.12.12 (main, Oct  9 2025, 11:07:00) [Clang 17.0.0 (clang-1700.3.19.1)] | Executable: /Users/cchriste/Projekte/SharePointReport/.venv/bin/python
+[2026-03-13 09:39:43] QT_WARN Populating font family aliases took 68 ms. Replace uses of missing font family "Consolas" with one that exists to avoid this cost. 
+[2026-03-13 10:18:36] === APP START ===
+[2026-03-13 10:18:36] Python 3.12.12 (main, Oct  9 2025, 11:07:00) [Clang 17.0.0 (clang-1700.3.19.1)] | Executable: /Users/cchriste/Projekte/SharePointReport/.venv/bin/python
+[2026-03-13 10:18:38] QT_WARN Populating font family aliases took 48 ms. Replace uses of missing font family "Consolas" with one that exists to avoid this cost. 
